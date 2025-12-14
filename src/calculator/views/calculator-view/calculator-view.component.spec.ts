@@ -1,7 +1,5 @@
-/* tslint:disable:no-unused-variable */
-import { async, ComponentFixture, TestBed } from '@angular/core/testing';
-import { By } from '@angular/platform-browser';
-import { DebugElement } from '@angular/core';
+import { ComponentFixture, TestBed } from '@angular/core/testing';
+import { provideZonelessChangeDetection } from '@angular/core';
 
 import { CalculatorViewComponent } from './calculator-view.component';
 
@@ -9,14 +7,12 @@ describe('CalculatorViewComponent', () => {
   let component: CalculatorViewComponent;
   let fixture: ComponentFixture<CalculatorViewComponent>;
 
-  beforeEach(async(() => {
-    TestBed.configureTestingModule({
-      declarations: [ CalculatorViewComponent ]
-    })
-    .compileComponents();
-  }));
+  beforeEach(async () => {
+    await TestBed.configureTestingModule({
+      imports: [CalculatorViewComponent],
+      providers: [provideZonelessChangeDetection()]
+    }).compileComponents();
 
-  beforeEach(() => {
     fixture = TestBed.createComponent(CalculatorViewComponent);
     component = fixture.componentInstance;
     fixture.detectChanges();

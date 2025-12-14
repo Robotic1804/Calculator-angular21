@@ -1,16 +1,92 @@
 /* tslint:disable:no-unused-variable */
 
-import { TestBed, async, inject } from '@angular/core/testing';
+import { TestBed, inject } from '@angular/core/testing';
 import { CalculatorService } from './calculator.service';
 
-describe('Service: Calculator', () => {
+
+describe('CalculatorService', () => {
+  let service: CalculatorService;
+
   beforeEach(() => {
-    TestBed.configureTestingModule({
-      providers: [CalculatorService]
-    });
+    TestBed.configureTestingModule({});
+    service = TestBed.inject(CalculatorService);
+    vi.resetAllMocks();
   });
 
-  it('should ...', inject([CalculatorService], (service: CalculatorService) => {
-    expect(service).toBeTruthy();
-  }));
+  it('should be created', () => {
+    expect(service.resultText()).toBe('0');
+    expect(service.subResultText()).toBe('0');
+    expect(service.lastOperator()).toBe('+');
+  });
+  it('should be created with default values', () => {
+     service.resultText.set('123');
+     service.subResultText.set('456');
+     service.lastOperator.set('-');
+
+     service.constructNumber('C');
+
+     expect(service.resultText()).toBe('0');
+     expect(service.subResultText()).toBe('0');
+     expect(service.lastOperator()).toBe('+');
+  });
+
+  it('should set resultText, subResultText to "0" when C is pressed', () => {
+    // todo:
+  });
+
+  it('should update resultText with number input', () => {
+    // todo:
+  });
+
+  it('should handle operators correctly', () => {
+    // todo:
+  });
+
+  it('should calculate result correctly for addition', () => {
+    // todo:
+  });
+
+  it('should calculate result correctly for subtraction', () => {
+    // todo:
+  });
+
+  it('should calculate result correctly for multiplication', () => {
+    // todo:
+  });
+
+  it('should calculate result correctly for division', () => {
+    // todo:
+  });
+
+  it('should handle decimal point correctly', () => {
+    // todo:
+  });
+
+  it('should handle decimal point starting with 0', () => {
+    // todo:
+  });
+
+  it('should handle sign change +/-', () => {
+    // todo:
+  });
+
+  it('should handle backspace', () => {
+    // todo:
+  });
+
+  it('should handle backspace with negative numbers', () => {
+    // todo:
+  });
+
+  it('should handle max length', () => {
+    // todo:
+  });
+
+  it('should handle invalid input', () => {
+    // todo:
+  });
+
+  it('should handle negative zero input correctly', () => {
+    // todo:
+  });
 });
